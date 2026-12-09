@@ -3,6 +3,7 @@ const modalAuth = document.querySelector('.modal-auth');
 const closeAuth = document.querySelector('.close-auth');
 const logInForm = document.querySelector('#logInForm');
 const loginInput = document.querySelector('#login');
+const passwordInput = document.querySelector('#password');
 const userName = document.querySelector('.user-name');
 const buttonOut = document.querySelector('.button-out');
 
@@ -10,7 +11,14 @@ let login = localStorage.getItem('gloDelivery');
 
 function toggleModalAuth() {
   loginInput.style.borderColor = '';
+  passwordInput.style.borderColor = '';
   modalAuth.classList.toggle('is-open');
+
+  if (modalAuth.classList.contains('is-open')) {
+    disableScroll();
+  } else {
+    enableScroll();
+  }
 }
 
 function authorized() {
@@ -43,9 +51,14 @@ function notAuthorized() {
   function logIn(event) {
     event.preventDefault();
 
-    if (loginInput.value.trim()) {
+    const loginValue = loginInput.value.trim();
+    const passwordValue = passwordInput.value.trim();
+
+    if (loginValue && passwordValue) {
       loginInput.style.borderColor = '';
-      login = loginInput.value.trim();
+      passwordInput.style.borderColor = '';
+
+      login = loginValue;
       localStorage.setItem('gloDelivery', login);
 
       toggleModalAuth();
@@ -56,7 +69,8 @@ function notAuthorized() {
 
       checkAuth();
     } else {
-      loginInput.style.borderColor = 'red';
+      loginInput.style.borderColor = loginValue ? '' : 'red';
+      passwordInput.style.borderColor = passwordValue ? '' : 'red';
     }
   }
 
@@ -72,5 +86,11 @@ function checkAuth() {
     notAuthorized();
   }
 }
+
+modalAuth.addEventListener('click', function (event) {
+  if (event.target.classList.contains('is-open')) {
+    toggleModalAuth();
+  }
+});
 
 checkAuth();
