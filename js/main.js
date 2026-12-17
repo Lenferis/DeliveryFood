@@ -8,6 +8,7 @@ const loginInput = document.querySelector('#login');
 const passwordInput = document.querySelector('#password');
 const userName = document.querySelector('.user-name');
 const buttonOut = document.querySelector('.button-out');
+const buttonCart = document.querySelector('.button-cart');
 const cardsRestaurants = document.querySelector('.cards-restaurants');
 const containerPromo = document.querySelector('.container-promo');
 const restaurants = document.querySelector('.restaurants');
@@ -39,6 +40,7 @@ function authorized() {
     buttonAuth.style.display = '';
     userName.style.display = '';
     buttonOut.style.display = '';
+    buttonCart.style.display = '';
     userName.textContent = '';
 
     buttonOut.removeEventListener('click', logOut);
@@ -49,6 +51,10 @@ function authorized() {
   buttonAuth.style.display = 'none';
   userName.style.display = 'inline';
   buttonOut.style.display = 'flex';
+
+  if (!menu.classList.contains('hide')) {
+    buttonCart.style.display = 'flex';
+  }
 
   buttonOut.addEventListener('click', logOut);
 }
@@ -152,6 +158,7 @@ function openGoods(event) {
       containerPromo.classList.add('hide');
       restaurants.classList.add('hide');
       menu.classList.remove('hide');
+      buttonCart.style.display = 'flex';
 
       createCardGood();
       createCardGood();
@@ -174,6 +181,7 @@ logo.addEventListener('click', function () {
   containerPromo.classList.remove('hide');
   restaurants.classList.remove('hide');
   menu.classList.add('hide');
+  buttonCart.style.display = '';
 });
 
 checkAuth();
