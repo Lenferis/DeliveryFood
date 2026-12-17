@@ -10,6 +10,7 @@ let login = localStorage.getItem('gloDelivery');
 
 function toggleModalAuth() {
   loginInput.style.borderColor = '';
+  logInForm.reset();
   modalAuth.classList.toggle('is-open');
 }
 
@@ -19,6 +20,7 @@ function authorized() {
   function logOut() {
     login = null;
     localStorage.removeItem('gloDelivery');
+    logInForm.reset();
 
     buttonAuth.style.display = '';
     userName.style.display = '';
