@@ -19,6 +19,9 @@ const restaurantTitle = document.querySelector('.restaurant-title');
 const rating = menu.querySelector('.rating');
 const minPrice = menu.querySelector('.price');
 const category = menu.querySelector('.category');
+const inputSearch = document.querySelector('.input-search');
+
+const RED_COLOR = '#ff0000';
 
 let login = localStorage.getItem('gloDelivery');
 
@@ -219,6 +222,51 @@ function init() {
     restaurants.classList.remove('hide');
     menu.classList.add('hide');
     buttonCart.style.display = '';
+  });
+
+  inputSearch.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      const value = event.target.value.trim();
+
+      if (!value) {
+        event.target.style.backgroundColor = RED_COLOR;
+        event.target.value = '';
+        setTimeout(function () {
+          event.target.style.backgroundColor = '';
+        }, 1500);
+        return;
+      }
+
+      getData('./db/partners.json')
+        .then(function (data) {
+          return data.map(function (partner) {
+            return partner.products;
+          });
+        })
+        .then(function (linksProduct) {
+          cardsMenu.textContent = '';
+
+          linksProduct.forEach(function (link) {
+            getData(`./db/${link}`).then(function (data) {
+              const resultSearch = data.filter(function (item) {
+                const name = item.name.toLowerCase();
+                return name.includes(value.toLowerCase());
+              });
+
+              containerPromo.classList.add('hide');
+              restaurants.classList.add('hide');
+              menu.classList.remove('hide');
+
+              restaurantTitle.textContent = 'Результат пошуку';
+              rating.textContent = '';
+              minPrice.textContent = '';
+              category.textContent = 'різна кухня';
+
+              resultSearch.forEach(createCardGood);
+            });
+          });
+        });
+    }
   });
 
   checkAuth();
