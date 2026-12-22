@@ -838,3 +838,35 @@ button {
         margin-right: 0;
     }
 }
+
+
+.close-phone {
+  font-size: 36px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.label-phone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.label-phone span {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.input-phone {
+  flex: 1;
+}
+
+.order-success {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #389e0d;
+  margin: 15px 0;
+}

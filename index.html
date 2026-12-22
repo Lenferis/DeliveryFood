@@ -132,59 +132,41 @@
 				<button class="close">&times;</button>
 			</div>
 			<!-- /.modal-header -->
-			<div class="modal-body">
-				<div class="food-row">
-					<span class="food-name">Рол вугор стандарт</span>
-					<strong class="food-price">250 ₴</strong>
-					<div class="food-counter">
-						<button class="counter-button">-</button>
-						<span class="counter">1</span>
-						<button class="counter-button">+</button>
-					</div>
-				</div>
-				<!-- /.foods-row -->
-				<div class="food-row">
-					<span class="food-name">Рол вугор стандарт</span>
-					<strong class="food-price">250 ₴</strong>
-					<div class="food-counter">
-						<button class="counter-button">-</button>
-						<span class="counter">1</span>
-						<button class="counter-button">+</button>
-					</div>
-				</div>
-				<!-- /.foods-row -->
-				<div class="food-row">
-					<span class="food-name">Рол вугор стандарт</span>
-					<strong class="food-price">250 ₴</strong>
-					<div class="food-counter">
-						<button class="counter-button">-</button>
-						<span class="counter">1</span>
-						<button class="counter-button">+</button>
-					</div>
-				</div>
-				<!-- /.foods-row -->
-				<div class="food-row">
-					<span class="food-name">Рол вугор стандарт</span>
-					<strong class="food-price">250 ₴</strong>
-					<div class="food-counter">
-						<button class="counter-button">-</button>
-						<span class="counter">1</span>
-						<button class="counter-button">+</button>
-					</div>
-				</div>
-				<!-- /.foods-row -->
-			</div>
+			<div class="modal-body"></div>
 			<!-- /.modal-body -->
 			<div class="modal-footer">
-				<span class="modal-pricetag">1250 ₴</span>
+				<span class="modal-pricetag">0 ₴</span>
 				<div class="footer-buttons">
-					<button class="button button-primary">Оформити замовлення</button>
+					<button class="button button-primary button-order">Оформити замовлення</button>
 					<button class="button clear-cart">Скасувати</button>
 				</div>
 			</div>
 			<!-- /.modal-footer -->
 		</div>
 		<!-- /.modal-dialog -->
+	</div>
+
+	<div class="modal modal-phone">
+		<div class="modal-dialog">
+			<div class="modal-header">
+				<h3 class="modal-title">Оформлення замовлення</h3>
+				<button class="close-phone">&times;</button>
+			</div>
+			<form id="phoneForm">
+				<div class="modal-body phone-modal-body">
+					<label class="label-phone" for="orderPhone">
+						<span>Ваш номер телефону:</span>
+						<input id="orderPhone" type="tel" class="input input-phone" placeholder="+38 (0__) ___-__-__" />
+					</label>
+				</div>
+				<div class="modal-footer">
+					<span class="modal-pricetag phone-pricetag">0 ₴</span>
+					<div class="footer-buttons">
+						<button class="button button-primary button-send-order" type="submit">Підтвердити</button>
+					</div>
+				</div>
+			</form>
+		</div>
 	</div>
 
 	<div class="modal-auth">
@@ -215,6 +197,8 @@
 	</div>
 
 	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 	<script src="js/disabledScroll.js"></script>
 	<script src="js/main.js"></script>
 	<script type="module" src="js/slider.js"></script>
